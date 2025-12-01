@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil — Amalia Zahrani</title>
+
+  <!-- Tipografi bersih -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ----- Root & variables untuk konsistensi warna ----- */
+    :root{
+      --bg: #f6fbfb;
+      --card: #ffffff;
+      --accent: #2aa6a6;     /* teal */
+      --accent-2: #ff6b81;   /* coral */
+      --muted: #6b6f76;
+      --shadow: 0 10px 30px rgba(34,40,44,0.08);
+      --radius: 16px;
+    }
+
+    /* ----- Reset kecil ----- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #f0fbfb 0%, #f7f9fc 100%);
+      color: #222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    /* ----- Satu halaman wrapper ----- */
+    .wrap{
+      width:100%;
+      max-width:980px;
+    }
+
+    /* ----- Header ringkas ----- */
+    .topbar{
+      background: linear-gradient(90deg,var(--accent), #42d6c1);
+      color:white;
+      padding:18px 22px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      box-shadow: var(--shadow);
+      margin-bottom:18px;
+    }
+    .topbar .title{
+      font-weight:700;
+      letter-spacing:0.2px;
+      font-size:1.15rem;
+    }
+    .topbar .subtitle{font-size:0.85rem; opacity:0.92}
+
+    /* ----- Main card ----- */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:24px;
+      align-items:center;
+      padding:28px;
+    }
+
+    /* ----- Avatar kolom ----- */
+    .profile{
+      text-align:center;
+      padding:10px;
+      position:relative;
+    }
+    .avatar{
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      overflow:hidden;
+      margin:0 auto 14px;
+      border:8px solid #f7ffff;
+      box-shadow: 0 8px 24px rgba(42,166,166,0.12);
+    }
+    .avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    .name{
+      font-size:1.25rem;
+      font-weight:700;
+      color: #1f2a2a;
+      margin-bottom:6px;
+    }
+    .nim{ font-size:0.95rem; color:var(--muted); }
+
+    /* small badges */
+    .badges{ display:flex; gap:8px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+    .badge{
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(0,0,0,0.03));
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:0.85rem;
+      color:#06373a;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    /* ----- Info kolom ----- */
+    .info{
+      padding-right:6px;
+    }
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .section-title h3{
+      margin:0;
+      font-size:1.05rem;
+      color:#153434;
+    }
+    .divider{
+      flex:1;
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(21,52,52,0.06), transparent);
+    }
+
+    /* table-like list but accessible */
+    .fields{ display:flex; flex-direction:column; gap:10px; }
+    .row{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:10px;
+      border-radius:10px;
+      transition: background .18s ease, transform .12s ease;
+    }
+    .row:hover{ background:#fbffff; transform: translateY(-3px); }
+    .label{ width:160px; font-weight:600; color:var(--muted); }
+    .value{ flex:1; color:#0f2b2b; font-weight:600; }
+
+    /* chips untuk hobi */
+    .chips{ display:flex; gap:8px; flex-wrap:wrap; margin-top:6px }
+    .chip{
+      background: #f0fbfb;
+      border:1px solid rgba(42,166,166,0.12);
+      color:#126663;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:0.9rem;
+    }
+
+    /* tombol interaktif */
+    .actions{ margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn{
+      background:var(--accent-2);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(255,107,129,0.18);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn.secondary{
+      background:transparent;
+      border:2px solid rgba(2,30,30,0.06);
+      color:#0d2b2b;
+      font-weight:600;
+      box-shadow:none;
+    }
+    .btn:active{ transform: translateY(1px) scale(.998) }
+
+    /* motto reveal */
+    .motto{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:10px;
+      background:linear-gradient(180deg,#fcf7ff,#fffaf7);
+      color:#3b2a2a;
+      display:none; /* hidden until shown */
+      border:1px dashed rgba(0,0,0,0.04);
+    }
+
+    /* footer kecil */
+    .foot{
+      margin-top:18px;
+      font-size:0.85rem;
+      color:var(--muted);
+      text-align:right;
+    }
+
+    /* ----- Responsive: stack pada layar kecil ----- */
+    @media (max-width:880px){
+      .card{ grid-template-columns: 1fr; padding:20px; }
+      .label{ width:130px; }
+      .topbar{ flex-direction:column; align-items:start; gap:8px; padding:14px; border-radius:12px; }
+      .foot{ text-align:left; }
+    }
+
+    @media (max-width:420px){
+      body{ padding:18px; }
+      .avatar{ width:140px; height:140px; }
+      .label{ width:110px; font-size:0.92rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Top bar: judul singkat -->
+    <div class="topbar" role="banner" aria-label="Judul halaman">
+      <div>
+        <div class="title">Profil Mahasiswa</div>
+        <div class="subtitle">Ringkas • Ceria • Profesional</div>
+      </div>
+      <div style="font-size:0.9rem; opacity:0.95">
+        ID: <strong style="margin-left:6px">240601110032</strong>
+      </div>
+    </div>
+
+    <!-- Kartu utama: avatar + info -->
+    <main class="card" role="main" aria-labelledby="profilTitle">
+
+      <!-- Kolom avatar -->
+      <aside class="profile" aria-label="Foto profil dan informasi singkat">
+        <!-- Avatar: ganti src jika mau foto asli -->
+        <div class="avatar" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a5927b0d6b3d3f8a4f7f6c3a3e2b9f4" alt="Foto Amalia Zahrani">
+        </div>
+
+        <!-- Nama & NIM (duplikat ringkas untuk fokus) -->
+        <div class="name" id="profilTitle">Amalia Zahrani</div>
+        <div class="nim" aria-hidden="false">NIM: <strong>240601110032</strong></div>
+
+        <div class="badges" aria-hidden="true">
+          <div class="badge">Matematika</div>
+          <div class="badge">Sains & Teknologi</div>
+        </div>
+      </aside>
+
+      <!-- Kolom informasi -->
+      <section class="info" aria-label="Informasi lengkap">
+        <div class="section-title" role="heading" aria-level="2">
+          <h3>Data Pribadi</h3>
+          <div class="divider" aria-hidden="true"></div>
+        </div>
+
+        <!-- Baris data (lebih semantik daripada table sederhana) -->
+        <div class="fields" role="list">
+          <div class="row" role="listitem">
+            <div class="label">Nama Lengkap</div>
+            <div class="value">Amalia Zahrani</div>
+          </div>
+
+          <div class="row">
+            <div class="label">NIM</div>
+            <div class="value">240601110032</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Program Studi</div>
+            <div class="value">Matematika</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Fakultas</div>
+            <div class="value">Sains dan Teknologi</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Tanggal Lahir</div>
+            <div class="value">29 April 2026</div>
+          </div>
+
+          <div class="row">
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:amaliazahrani7@gmail.com" style="color:var(--accent); text-decoration:none; font-weight:700;">amaliazahrani7@gmail.com</a></div>
+          </div>
+
+          <div class="row">
+            <div class="label">Hobi</div>
+            <div class="value">
+              <div class="chips" aria-hidden="true">
+                <div class="chip">Berenang</div>
+                <div class="chip">Membaca</div>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- .fields -->
+
+        <!-- Tombol interaktif -->
+        <div class="actions" role="region" aria-label="Tindakan cepat">
+          <!-- Tombol kirim email (mailto) -->
+          <button class="btn" id="emailBtn" title="Kirim email ke Amalia">📧 Kirim Email</button>
+
+          <!-- Tombol tampilkan motto (reveal) -->
+          <button class="btn secondary" id="mottoBtn" title="Tampilkan motto singkat">💬 Tampilkan Motto</button>
+        </div>
+
+        <!-- Motto (disembunyikan awalnya; bisa diubah) -->
+        <div class="motto" id="motto" aria-live="polite">
+          "Belajar dengan rasa ingin tahu, bergerak dengan keberanian — selangkah demi selangkah."
+        </div>
+
+        <div class="foot">© 2025 • Profil resmi — Amalia Z.</div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ===== JavaScript kecil untuk tombol interaktif ===== -->
+  <script>
+    // Tombol kirim email: membuka aplikasi email default
+    document.getElementById('emailBtn').addEventListener('click', function(){
+      window.location.href = 'mailto:amaliazahrani7@gmail.com?subject=Halo%20Amalia';
+    });
+
+    // Tombol motto: toggle visibilitas elemen motto
+    document.getElementById('mottoBtn').addEventListener('click', function(){
+      const m = document.getElementById('motto');
+      const shown = m.style.display === 'block';
+      m.style.display = shown ? 'none' : 'block';
+      this.innerText = shown ? '💬 Tampilkan Motto' : '✖️ Sembunyikan Motto';
+      // fokus singkat untuk aksesibilitas
+      if(!shown) m.focus();
+    });
+
+    // (opsional) keyboard shortcut: tekan 'm' untuk toggle motto
+    document.addEventListener('keydown', function(e){
+      if(e.key.toLowerCase() === 'm') {
+        document.getElementById('mottoBtn').click();
+      }
+    });
+  </script>
+</body>
+</html>
